@@ -3,9 +3,55 @@ import {
   View,
   Text,
   TextInput,
-  Button,
+  StyleSheet,
 } from 'react-native';
 import { coins } from '../coincounter.js';
+
+const styles = StyleSheet.create({
+  container: {
+    padding: 16,
+    marginVertical: 12,
+    borderRadius: 8,
+    backgroundColor: '#f5f5f5',
+    borderLeftWidth: 4,
+    borderLeftColor: '#2196F3',
+  },
+  title: {
+    fontSize: 18,
+    fontWeight: 'bold',
+    marginBottom: 12,
+    color: '#1565c0',
+  },
+  label: {
+    fontSize: 13,
+    fontWeight: '600',
+    marginTop: 8,
+    marginBottom: 4,
+    color: '#333',
+  },
+  input: {
+    borderWidth: 1,
+    borderColor: '#ddd',
+    borderRadius: 4,
+    padding: 8,
+    marginBottom: 8,
+    fontSize: 14,
+    backgroundColor: '#fff',
+  },
+  result: {
+    marginTop: 12,
+    padding: 10,
+    backgroundColor: '#e3f2fd',
+    borderRadius: 4,
+    borderLeftWidth: 3,
+    borderLeftColor: '#2196F3',
+  },
+  resultText: {
+    fontSize: 16,
+    fontWeight: 'bold',
+    color: '#1565c0',
+  },
+});
 
 export function CoinCounter() {
   const [nickels, setNickels] = useState('0');
@@ -28,25 +74,27 @@ export function CoinCounter() {
   );
 
   return (
-    <View>
-      <Text>Coin Counter</Text>
+    <View style={styles.container}>
+      <Text style={styles.title}>💰 Coin Counter</Text>
 
-      <Text>Nickels:</Text>
-      <TextInput value={nickels} onChangeText={setNickels} keyboardType="numeric" />
+      <Text style={styles.label}>Nickels ($0.05):</Text>
+      <TextInput style={styles.input} value={nickels} onChangeText={setNickels} keyboardType="numeric" placeholder="0" />
 
-      <Text>Dimes:</Text>
-      <TextInput value={dimes} onChangeText={setDimes} keyboardType="numeric" />
+      <Text style={styles.label}>Dimes ($0.10):</Text>
+      <TextInput style={styles.input} value={dimes} onChangeText={setDimes} keyboardType="numeric" placeholder="0" />
 
-      <Text>Quarters:</Text>
-      <TextInput value={quarters} onChangeText={setQuarters} keyboardType="numeric" />
+      <Text style={styles.label}>Quarters ($0.25):</Text>
+      <TextInput style={styles.input} value={quarters} onChangeText={setQuarters} keyboardType="numeric" placeholder="0" />
 
-      <Text>Loonies:</Text>
-      <TextInput value={loonies} onChangeText={setLoonies} keyboardType="numeric" />
+      <Text style={styles.label}>Loonies ($1.00):</Text>
+      <TextInput style={styles.input} value={loonies} onChangeText={setLoonies} keyboardType="numeric" placeholder="0" />
 
-      <Text>Toonies:</Text>
-      <TextInput value={toonies} onChangeText={setToonies} keyboardType="numeric" />
+      <Text style={styles.label}>Toonies ($2.00):</Text>
+      <TextInput style={styles.input} value={toonies} onChangeText={setToonies} keyboardType="numeric" placeholder="0" />
 
-      <Text>Total: ${total.toFixed(2)}</Text>
+      <View style={styles.result}>
+        <Text style={styles.resultText}>Total: ${total.toFixed(2)}</Text>
+      </View>
     </View>
   );
 }
